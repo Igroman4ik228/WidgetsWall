@@ -1,4 +1,7 @@
 @import url("./reset.css");
+@import url("./vars.css");
+@import url("./resizable.css");
+@import url("./grid-layout.css");
 
 :focus-visible {
   outline: 2px solid "$color-accent";
