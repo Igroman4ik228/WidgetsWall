@@ -23,27 +23,21 @@ export const App = () => {
   };
 
   return (
-    <>
-      <h1>WidgetWall</h1>
-
-      <div ref={containerRef}>
-        {mounted && (
-          <GridLayout
-            layout={layout}
-            width={width}
-            dragConfig={{ bounded: true }}
-            onLayoutChange={layoutChangeHandle}
-          >
-            {initialLayout.map((item) => {
-              const Component = widgetComponents[item.i];
-              return (
-                <div key={item.i}>{Component ? <Component /> : item.i}</div>
-              );
-            })}
-          </GridLayout>
-        )}
-      </div>
-    </>
+    <div ref={containerRef}>
+      {mounted && (
+        <GridLayout
+          layout={layout}
+          width={width}
+          dragConfig={{ bounded: true }}
+          onLayoutChange={layoutChangeHandle}
+        >
+          {initialLayout.map((item) => {
+            const Component = widgetComponents[item.i];
+            return <div key={item.i}>{Component ? <Component /> : item.i}</div>;
+          })}
+        </GridLayout>
+      )}
+    </div>
   );
 };
 
